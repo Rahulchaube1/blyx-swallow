@@ -6,6 +6,9 @@ Validate an exported payload's declared spans and checksum, then locate a byte. 
 
 A valid byte offset can point into the wrong serialized record if lengths have drifted. Verify the table and payload before interpreting the offset. [IETF RFC 1950, Adler-32](https://www.rfc-editor.org/rfc/rfc1950)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-swallow](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-swallow.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-swallow)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-swallow** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-swallow-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/swallow#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-swallow-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-swallow-starter-0.1.0.zip)
