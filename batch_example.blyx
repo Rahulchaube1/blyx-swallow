@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(swallow_batch_header());
+    println!(swallow_batch_record("1,1\t65,66\t1.0\t12976260.0"));
+    println!(swallow_batch_record("1\t0\t0.0\t0.0"));
+}

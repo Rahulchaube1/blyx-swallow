@@ -1,0 +1,47 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use swallow;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn swallow_batch_header() -> str { "lengths\tpayload\toffset\tchecksum" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn swallow_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_lengths = text_trim(args_at(fields, 0));
+    let lengths = batch_numbers(raw_lengths);
+    if len(lengths) == 0 && raw_lengths != "[]" { return [1]; }
+    let raw_payload = text_trim(args_at(fields, 1));
+    let payload = batch_numbers(raw_payload);
+    if len(payload) == 0 && raw_payload != "[]" { return [2]; }
+    let raw_offset = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_offset) { return [3]; }
+    let offset = text_number(raw_offset);
+    let raw_checksum = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_checksum) { return [4]; }
+    let checksum = text_number(raw_checksum);
+    let result = swallow_inspect(lengths, payload, offset, checksum);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
